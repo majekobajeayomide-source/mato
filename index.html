@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATO-COLLECTION | Crafted Luxury Bags & Accessories</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond for luxury headings & Plus Jakarta Sans for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#FAF9F6',
+                            100: '#F3F0EA',
+                            200: '#E6E0D4',
+                            800: '#2C2825',
+                            900: '#1C1917',
+                        },
+                        amber: {
+                            700: '#9A6B32',
+                            800: '#7C5322',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar & transitions */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6CFC2;
+            border-radius: 9999px;
+        }
+        .bag-card:hover .bag-img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-amber-700 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-stone-900 text-stone-100 text-xs py-2.5 px-4 text-center tracking-wider uppercase font-medium">
+        Complimentary Nationwide Delivery on Orders Over <span id="promo-threshold">₦150,000</span> &bull; Handcrafted Excellence
+    </div>
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-stone-50/90 backdrop-blur-md border-b border-stone-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="p-2.5 rounded-xl text-stone-800 hover:bg-stone-200/60 transition">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Brand Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex flex-col items-center md:items-start group">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-[0.18em] text-stone-900 group-hover:text-amber-800 transition">
+                            MATO-COLLECTION
+                        </span>
+                        <span class="text-[10px] tracking-[0.35em] uppercase text-stone-500 -mt-1">
+                            Atelier &amp; Leather Goods
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-700">
+                    <a href="#home" class="hover:text-amber-700 transition py-2">Home</a>
+                    <a href="#catalog" onclick="filterByCategory('All')" class="hover:text-amber-700 transition py-2">Collections</a>
+                    <a href="#catalog" onclick="filterByCategory('Tote Bags')" class="hover:text-amber-700 transition py-2">Totes</a>
+                    <a href="#catalog" onclick="filterByCategory('Crossbody')" class="hover:text-amber-700 transition py-2">Crossbody</a>
+                    <a href="#catalog" onclick="filterByCategory('Backpacks')" class="hover:text-amber-700 transition py-2">Backpacks</a>
+                    <a href="#catalog" onclick="filterByCategory('Clutches')" class="hover:text-amber-700 transition py-2">Clutches</a>
+                    <a href="#about" class="hover:text-amber-700 transition py-2">Our Story</a>
+                </nav>
+
+                <!-- Right Actions: Currency Switcher & Cart Button -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <!-- Currency Toggle -->
+                    <button id="currency-toggle" onclick="toggleCurrency()" title="Switch Currency" class="px-3 py-1.5 rounded-full border border-stone-300 text-xs font-semibold text-stone-800 hover:border-stone-900 hover:bg-stone-100 transition flex items-center gap-1.5">
+                        <span id="currency-label">NGN (₦)</span>
+                        <i data-lucide="arrow-left-right" class="w-3 h-3 text-stone-500"></i>
+                    </button>
+
+                    <!-- Shopping Cart Trigger -->
+                    <button onclick="toggleCart(true)" aria-label="Shopping Bag" class="relative p-2.5 rounded-full bg-stone-900 text-white hover:bg-amber-800 transition shadow-sm flex items-center gap-2 sm:px-4">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="hidden sm:inline text-xs font-semibold tracking-wide">Bag</span>
+                        <span id="cart-badge" class="bg-amber-600 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-50 border-b border-stone-200 px-4 pt-2 pb-6 space-y-1">
+            <a href="#home" onclick="closeMobileMenu()" class="block px-3 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-stone-100">Home</a>
+            <a href="#catalog" onclick="filterByCategory('All'); closeMobileMenu();" class="block px-3 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-stone-100">All Collections</a>
+            <a href="#catalog" onclick="filterByCategory('Tote Bags'); closeMobileMenu();" class="block px-3 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-stone-100">Tote Bags</a>
+            <a href="#catalog" onclick="filterByCategory('Crossbody'); closeMobileMenu();" class="block px-3 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-stone-100">Crossbody Bags</a>
+            <a href="#catalog" onclick="filterByCategory('Backpacks'); closeMobileMenu();" class="block px-3 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-stone-100">Backpacks</a>
+            <a href="#catalog" onclick="filterByCategory('Clutches'); closeMobileMenu();" class="block px-3 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-stone-100">Clutches &amp; Evening</a>
+            <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-stone-100">Our Story</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-stone-100 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Hero Text -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-200/80 text-stone-800 text-xs font-semibold tracking-widest uppercase">
+                        <span class="w-2 h-2 rounded-full bg-amber-700"></span>
+                        2026 Signature Edition
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-[1.12]">
+                        Crafted for Elegance, Designed for Every Journey.
+                    </h1>
+                    <p class="text-stone-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Discover timeless silhouettes meticulously fashioned from full-grain vegan and Italian leathers. Elevate your everyday carry with MATO-COLLECTION.
+                    </p>
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalog" class="w-full sm:w-auto px-8 py-4 rounded-full bg-stone-900 text-white font-semibold text-sm tracking-wide hover:bg-amber-800 transition shadow-lg shadow-stone-900/15 text-center">
+                            Shop Collection
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-stone-900 border border-stone-300 font-semibold text-sm tracking-wide hover:border-stone-900 transition text-center">
+                            Explore Craftsmanship
+                        </a>
+                    </div>
+                    <!-- Trust Metrics -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-stone-200/90 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-stone-900">100%</p>
+                            <p class="text-xs text-stone-500">Artisan Finished</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-stone-900">2-Yr</p>
+                            <p class="text-xs text-stone-500">Stitch Warranty</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-stone-900">4.9★</p>
+                            <p class="text-xs text-stone-500">Client Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Showcase -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-stone-200 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/900x900/E6E0D4/2C2825?text=MATO-COLLECTION+Signature+Tote';"
+                            alt="MATO-COLLECTION Signature Leather Handbag" 
+                            class="w-full h-full object-cover object-center"
+                        >
+                        <!-- Floating Featured Price Card -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-lg border border-stone-100 max-w-xs">
+                            <p class="text-[11px] uppercase tracking-widest text-amber-800 font-bold">Bestseller Spotlight</p>
+                            <p class="font-serif text-lg font-bold text-stone-900 mt-0.5">The Aurelia Structured Tote</p>
+                            <div class="flex items-center justify-between mt-2 gap-4">
+                                <span id="hero-featured-price" class="text-sm font-bold text-stone-800">₦85,000</span>
+                                <button onclick="openQuickView(1)" class="text-xs font-semibold underline text-amber-800 hover:text-stone-900">
+                                    View Piece &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Bag Catalog Section -->
+    <section id="catalog" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold tracking-[0.25em] uppercase text-amber-800">Curated Pieces</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-900 mt-2">The MATO-COLLECTION</h2>
+            <p class="text-stone-600 mt-3 text-sm sm:text-base">
+                Explore our signature assortment of structured totes, versatile crossbodies, executive backpacks, and evening clutches—complete with transparent pricing.
+            </p>
+        </div>
+
+        <!-- Filter, Search & Sort Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 mb-8 border-b border-stone-200">
+            <!-- Category Pills -->
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
+                <button onclick="filterByCategory('All')" data-cat="All" class="cat-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-stone-900 text-white transition">
+                    All Bags
+                </button>
+                <button onclick="filterByCategory('Tote Bags')" data-cat="Tote Bags" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-stone-700 border border-stone-200 hover:border-stone-900 transition">
+                    Tote Bags
+                </button>
+                <button onclick="filterByCategory('Crossbody')" data-cat="Crossbody" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-stone-700 border border-stone-200 hover:border-stone-900 transition">
+                    Crossbody
+                </button>
+                <button onclick="filterByCategory('Backpacks')" data-cat="Backpacks" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-stone-700 border border-stone-200 hover:border-stone-900 transition">
+                    Backpacks
+                </button>
+                <button onclick="filterByCategory('Clutches')" data-cat="Clutches" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-stone-700 border border-stone-200 hover:border-stone-900 transition">
+                    Clutches &amp; Evening
+                </button>
+            </div>
+
+            <!-- Search & Price Sort -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        oninput="renderCatalog()" 
+                        placeholder="Search bags..." 
+                        class="w-full sm:w-56 pl-10 pr-4 py-2.5 rounded-full bg-white border border-stone-200 text-sm focus:outline-none focus:border-stone-900 transition"
+                    >
+                </div>
+                <select 
+                    id="sort-select" 
+                    onchange="renderCatalog()" 
+                    aria-label="Sort bags by price"
+                    class="px-4 py-2.5 rounded-full bg-white border border-stone-200 text-sm font-medium text-stone-700 focus:outline-none focus:border-stone-900 cursor-pointer"
+                >
+                    <option value="featured">Sort: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <!-- Dynamically populated by JavaScript -->
+        </div>
+
+        <!-- Empty State (hidden by default) -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200">
+            <i data-lucide="shopping-bag" class="w-12 h-12 text-stone-300 mx-auto mb-3"></i>
+            <h3 class="font-serif text-2xl font-bold text-stone-800">No bags match your search</h3>
+            <p class="text-stone-500 text-sm mt-1">Try resetting your category filter or search term.</p>
+            <button onclick="resetFilters()" class="mt-5 px-6 py-2.5 rounded-full bg-stone-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-amber-800 transition">
+                View All Bags
+            </button>
+        </div>
+    </section>
+
+    <!-- Brand Craftsmanship & Story Section -->
+    <section id="about" class="bg-stone-900 text-stone-100 py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="rounded-3xl overflow-hidden aspect-[16/11] bg-stone-800">
+                    <img 
+                        src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1000&q=80" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x600/2C2825/FAF9F6?text=MATO-COLLECTION+Atelier';"
+                        alt="MATO-COLLECTION Craftsmanship" 
+                        class="w-full h-full object-cover opacity-90"
+                    >
+                </div>
+                <div class="space-y-6">
+                    <span class="text-xs font-bold tracking-[0.25em] uppercase text-amber-500">The Atelier Philosophy</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
+                        Where Timeless Silhouettes Meet Everyday Utility.
+                    </h2>
+                    <p class="text-stone-300 leading-relaxed text-sm sm:text-base">
+                        Founded with a passion for enduring design, <strong>MATO-COLLECTION</strong> creates bags that transition effortlessly from morning boardrooms to evening engagements. Every clasp, zipper, and hand-stitched seam is tested for durability and refined aesthetics.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-stone-800/80 border border-stone-700">
+                            <h4 class="font-serif text-xl font-semibold text-white">Supple Materials</h4>
+                            <p class="text-xs text-stone-400 mt-1">Scratch-resistant pebbled finishes and ethically sourced hides.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-stone-800/80 border border-stone-700">
+                            <h4 class="font-serif text-xl font-semibold text-white">Brushed Gold Hardware</h4>
+                            <p class="text-xs text-stone-400 mt-1">Custom anti-tarnish alloy buckles and smooth-glide zippers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-100 border-t border-stone-200 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-stone-200">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <span class="font-serif text-2xl font-bold tracking-[0.16em] text-stone-900 block">
+                        MATO-COLLECTION
+                    </span>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Elevating your personal style with architectural handbags, travel companions, and statement clutches.
+                    </p>
+                    <div class="flex items-center space-x-3 pt-1">
+                        <a href="#catalog" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-700 hover:bg-stone-900 hover:text-white transition">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#catalog" aria-label="Twitter" class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-700 hover:bg-stone-900 hover:text-white transition">
+                            <i data-lucide="twitter" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#catalog" aria-label="Mail" class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-700 hover:bg-stone-900 hover:text-white transition">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Collections Links -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-stone-900 mb-4">Collections</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-600">
+                        <li><a href="#catalog" onclick="filterByCategory('Tote Bags')" class="hover:text-amber-800 transition">Signature Tote Bags</a></li>
+                        <li><a href="#catalog" onclick="filterByCategory('Crossbody')" class="hover:text-amber-800 transition">Crossbody &amp; Saddle</a></li>
+                        <li><a href="#catalog" onclick="filterByCategory('Backpacks')" class="hover:text-amber-800 transition">Executive Backpacks</a></li>
+                        <li><a href="#catalog" onclick="filterByCategory('Clutches')" class="hover:text-amber-800 transition">Evening Clutches</a></li>
+                    </ul>
+                </div>
+
+                <!-- Client Care -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-stone-900 mb-4">Client Care</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-600">
+                        <li><a href="#about" class="hover:text-amber-800 transition">Leather Care Guide</a></li>
+                        <li><a href="#catalog" class="hover:text-amber-800 transition">Nationwide &amp; Global Shipping</a></li>
+                        <li><a href="#catalog" class="hover:text-amber-800 transition">2-Year Craftsmanship Warranty</a></li>
+                        <li><span class="text-stone-500">concierge@mato-collection.com</span></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-stone-900 mb-4">Private Access</h4>
+                    <p class="text-sm text-stone-600 mb-3">Subscribe for early access to limited drops and seasonal privileges.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" required placeholder="Your email address" class="w-full px-4 py-2.5 rounded-full bg-white border border-stone-300 text-sm focus:outline-none focus:border-stone-900">
+                        <button type="submit" class="px-5 py-2.5 rounded-full bg-stone-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-amber-800 transition shrink-0">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+                <p>&copy; 2026 MATO-COLLECTION. All rights reserved.</p>
+                <p>Designed with precision &bull; Prices inclusive of standard packaging</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Product Modal -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-stone-200 animate-[fadeIn_0.2s_ease-out] relative">
+            <button onclick="closeQuickView()" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 text-stone-800 hover:bg-stone-900 hover:text-white flex items-center justify-center shadow transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="quick-view-content" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-Over Shopping Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart(false)" class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs transition-opacity"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="fixed inset-y-0 right-0 max-w-md w-full bg-stone-50 shadow-2xl flex flex-col justify-between border-l border-stone-200">
+            <!-- Cart Header -->
+            <div class="p-6 bg-white border-b border-stone-200 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-stone-900">Your Shopping Bag</h3>
+                    <p id="cart-item-count-text" class="text-xs text-stone-500 mt-0.5">0 items selected</p>
+                </div>
+                <button onclick="toggleCart(false)" aria-label="Close bag" class="p-2 rounded-full hover:bg-stone-100 text-stone-700 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cart-items-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Dynamically populated -->
+            </div>
+
+            <!-- Cart Footer & Checkout -->
+            <div id="cart-footer" class="p-6 bg-white border-t border-stone-200 space-y-4">
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-sm text-stone-600">
+                        <span>Shipping</span>
+                        <span id="cart-shipping" class="font-medium text-emerald-700">Calculated at checkout</span>
+                    </div>
+                    <div class="flex justify-between text-lg font-bold text-stone-900 pt-2 border-t border-stone-100">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">₦0</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-2.5">
+                    <button onclick="openCheckoutModal()" class="w-full py-3.5 px-6 rounded-full bg-stone-900 text-white font-semibold text-sm hover:bg-amber-800 transition shadow-md flex items-center justify-center gap-2">
+                        <span>Proceed to Checkout</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeCheckoutModal()" aria-label="Close checkout" class="absolute top-5 right-5 p-2 rounded-full hover:bg-stone-100 text-stone-600">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-800">MATO-COLLECTION</span>
+            <h3 class="font-serif text-3xl font-bold text-stone-900 mt-1">Complete Your Order</h3>
+            <p class="text-sm text-stone-500 mt-1">Enter your delivery details below to reserve your pieces.</p>
+
+            <form onsubmit="submitOrder(event)" class="mt-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1">Full Name</label>
+                    <input type="text" id="cust-name" required placeholder="e.g. Amara Okafor" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1">Phone / WhatsApp</label>
+                        <input type="tel" id="cust-phone" required placeholder="+234 800 000 0000" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1">City / State</label>
+                        <input type="text" id="cust-city" required placeholder="e.g. Lagos / Abuja" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1">Delivery Address</label>
+                    <textarea id="cust-address" rows="2" required placeholder="Street address and landmark..." class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900"></textarea>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-stone-100 flex items-center justify-between">
+                    <span class="text-sm font-medium text-stone-700">Total Payable:</span>
+                    <span id="checkout-total-display" class="text-lg font-bold text-stone-900">₦0</span>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-full bg-stone-900 text-white font-semibold text-sm hover:bg-amber-800 transition shadow-lg">
+                    Confirm Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner (Replaces alert()) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-full bg-stone-900 text-white text-sm font-medium shadow-xl border border-stone-700">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span id="toast-message">Added to your MATO-COLLECTION bag</span>
+    </div>
+
+    <script>
+        // --- 1. PRODUCT CATALOG DATA ---
+        // Prices stored in NGN (base) and converted cleanly if USD is toggled
+        const EXCHANGE_RATE = 1550; // 1 USD = 1550 NGN approx
+
+        const bags = [
+            {
+                id: 1,
+                name: "The Aurelia Structured Tote",
+                category: "Tote Bags",
+                priceNGN: 85000,
+                badge: "Bestseller",
+                colors: ["#2C2825", "#8B5A2B", "#D8CFC2"],
+                colorNames: ["Espresso Black", "Cognac Tan", "Oatmeal"],
+                dimensions: "36cm W × 28cm H × 14cm D",
+                material: "Full-Grain Pebbled Italian Leather",
+                description: "An architectural everyday tote featuring a padded 14-inch laptop sleeve, magnetic bridge closure, and protective brass feet.",
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                name: "Zuri Quilted Chain Crossbody",
+                category: "Crossbody",
+                priceNGN: 62000,
+                badge: "New Arrival",
+                colors: ["#1C1917", "#7F1D1D", "#F5F5F4"],
+                colorNames: ["Onyx", "Burgundy Wine", "Ivory Cream"],
+                dimensions: "24cm W × 16cm H × 8cm D",
+                material: "Supple Lambskin-Touch Nappa",
+                description: "Diamond-quilted silhouette elevated with a convertible brushed-gold chain strap for shoulder or crossbody wear.",
+                image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                name: "Kora Executive Leather Backpack",
+                category: "Backpacks",
+                priceNGN: 98000,
+                badge: "Editor's Pick",
+                colors: ["#3E2723", "#1C1917"],
+                colorNames: ["Dark Roast", "Midnight Black"],
+                dimensions: "30cm W × 41cm H × 13cm D",
+                material: "Water-Resistant Saddle Leather",
+                description: "Engineered for modern commuters and travelers. Fits a 16-inch MacBook Pro with hidden anti-theft back pocket.",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                name: "Sora Velvet & Brass Evening Clutch",
+                category: "Clutches",
+                priceNGN: 45000,
+                badge: "Limited",
+                colors: ["#064E3B", "#1C1917", "#9A6B32"],
+                colorNames: ["Emerald", "Noir Velvet", "Champagne Gold"],
+                dimensions: "22cm W × 13cm H × 5cm D",
+                material: "Plush Silk Velvet & Satin Lining",
+                description: "A statement evening companion crowned with a sculpted brass clasp and detachable delicate drop-in chain.",
+                image: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                name: "Mina Minimalist Saddle Bag",
+                category: "Crossbody",
+                priceNGN: 58500,
+                badge: null,
+                colors: ["#A0522D", "#D2B48C", "#2C2825"],
+                colorNames: ["Sienna", "Sandstone", "Charcoal"],
+                dimensions: "23cm W × 18cm H × 7.5cm D",
+                material: "Smooth Vegetable-Tanned Leather",
+                description: "Curved equestrian-inspired lines with an adjustable wide guitar strap and quick-access exterior slip pocket.",
+                image: "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                name: "Vespera Woven Market Tote",
+                category: "Tote Bags",
+                priceNGN: 74000,
+                badge: "Handwoven",
+                colors: ["#8B5A2B", "#C8B598"],
+                colorNames: ["Chestnut Weave", "Natural Raffia & Tan"],
+                dimensions: "40cm W × 30cm H × 15cm D",
+                material: "Hand-Braided Leather Strips",
+                description: "Artisanal hand-woven texture paired with reinforced rolled leather handles and a removable zippered canvas pouch.",
+                image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 7,
+                name: "Noma Compact City Backpack",
+                category: "Backpacks",
+                priceNGN: 79500,
+                badge: null,
+                colors: ["#D6CFC2", "#2C2825", "#7C5322"],
+                colorNames: ["Stone Taupe", "Black", "Caramel"],
+                dimensions: "26cm W × 33cm H × 11cm D",
+                material: "Micro-Pebbled Vegan Leather",
+                description: "Lightweight, structured, and effortlessly chic—designed to hold your tablet, cosmetics, and daily essentials.",
+                image: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 8,
+                name: "Lyra Pleated Envelope Clutch",
+                category: "Clutches",
+                priceNGN: 49000,
+                badge: "Trending",
+                colors: ["#E6E0D4", "#9A6B32", "#1C1917"],
+                colorNames: ["Pearl", "Bronze", "Obsidian"],
+                dimensions: "27cm W × 15cm H × 4cm D",
+                material: "Soft Ruched Nappa Leather",
+                description: "Cloud-soft pleated folds with a concealed magnetic frame that cradles your smartphone, keys, and evening touch-ups.",
+                image: "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // --- 2. APPLICATION STATE ---
+        let currentCurrency = 'NGN'; // 'NGN' or 'USD'
+        let activeCategory = 'All';
+        let cart = []; // Array of { bagId, quantity, selectedColor }
+
+        // --- 3. CURRENCY FORMATTING ---
+        function formatPrice(amountNGN) {
+            if (currentCurrency === 'NGN') {
+                return '₦' + amountNGN.toLocaleString('en-NG');
+            } else {
+                const usd = Math.round(amountNGN / EXCHANGE_RATE);
+                return '$' + usd.toLocaleString('en-US');
+            }
+        }
+
+        function toggleCurrency() {
+            currentCurrency = currentCurrency === 'NGN' ? 'USD' : 'NGN';
+            document.getElementById('currency-label').textContent = currentCurrency === 'NGN' ? 'NGN (₦)' : 'USD ($)';
+            document.getElementById('promo-threshold').textContent = formatPrice(150000);
+            document.getElementById('hero-featured-price').textContent = formatPrice(bags[0].priceNGN);
+            renderCatalog();
+            renderCart();
+            showToast(`Currency switched to ${currentCurrency}`);
+        }
+
+        // --- 4. CATALOG RENDERING & FILTERING ---
+        function filterByCategory(category) {
+            activeCategory = category;
+            // Update active pill styling
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-stone-900 text-white transition';
+                } else {
+                    btn.className = 'cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-stone-700 border border-stone-200 hover:border-stone-900 transition';
+                }
+            });
+            renderCatalog();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('sort-select').value = 'featured';
+            filterByCategory('All');
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const sortBy = document.getElementById('sort-select').value;
+
+            let filtered = bags.filter(bag => {
+                const matchesCat = activeCategory === 'All' || bag.category === activeCategory;
+                const matchesSearch = bag.name.toLowerCase().includes(query) || 
+                                      bag.category.toLowerCase().includes(query) ||
+                                      bag.description.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            if (sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.priceNGN - b.priceNGN);
+            } else if (sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.priceNGN - a.priceNGN);
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(bag => {
+                const swatchesHTML = bag.colors.map((hex, idx) => `
+                    <span title="${bag.colorNames[idx]}" class="w-3.5 h-3.5 rounded-full border border-stone-300 inline-block" style="background-color: ${hex};"></span>
+                `).join('');
+
+                const fallbackUrl = `https://placehold.co/600x700/E6E0D4/2C2825?text=${encodeURIComponent(bag.name)}`;
+
+                return `
+                <article class="bag-card group bg-white rounded-3xl border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative aspect-[4/5] bg-stone-100 overflow-hidden cursor-pointer" onclick="openQuickView(${bag.id})">
+                            <img 
+                                src="${bag.image}" 
+                                onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                                alt="${bag.name}" 
+                                loading="lazy"
+                                class="bag-img w-full h-full object-cover object-center transition-transform duration-500"
+                            >
+                            ${bag.badge ? `
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[11px] font-bold uppercase tracking-wider text-stone-900 shadow-xs">
+                                    ${bag.badge}
+                                </span>
+                            ` : ''}
+                            <button 
+                                onclick="event.stopPropagation(); openQuickView(${bag.id})" 
+                                aria-label="Quick view ${bag.name}"
+                                class="absolute bottom-3.5 right-3.5 w-10 h-10 rounded-full bg-white/95 text-stone-900 hover:bg-stone-900 hover:text-white flex items-center justify-center shadow-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition"
+                            >
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card Details -->
+                        <div class="p-5">
+                            <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                                <span class="uppercase tracking-wider font-medium">${bag.category}</span>
+                                <div class="flex items-center gap-1.5">${swatchesHTML}</div>
+                            </div>
+                            <h3 onclick="openQuickView(${bag.id})" class="font-serif text-xl font-bold text-stone-900 group-hover:text-amber-800 transition cursor-pointer line-clamp-1">
+                                ${bag.name}
+                            </h3>
+                            <p class="text-xs text-stone-500 mt-1.5 line-clamp-2 leading-relaxed">
+                                ${bag.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Price & Add to Cart Footer -->
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-stone-100">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Price</span>
+                            <span class="text-base sm:text-lg font-bold text-stone-900">${formatPrice(bag.priceNGN)}</span>
+                        </div>
+                        <button 
+                            onclick="addToCart(${bag.id})" 
+                            class="px-4 py-2.5 rounded-full bg-stone-900 text-white text-xs font-semibold hover:bg-amber-800 active:scale-95 transition flex items-center gap-1.5 shadow-xs"
+                        >
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>Add to Bag</span>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- 5. QUICK VIEW MODAL ---
+        let selectedQuickViewColorIdx = 0;
+
+        function openQuickView(bagId) {
+            const bag = bags.find(b => b.id === bagId);
+            if (!bag) return;
+            selectedQuickViewColorIdx = 0;
+
+            const modal = document.getElementById('quick-view-modal');
+            const content = document.getElementById('quick-view-content');
+            const fallbackUrl = `https://placehold.co/600x700/E6E0D4/2C2825?text=${encodeURIComponent(bag.name)}`;
+
+            content.innerHTML = `
+                <div class="bg-stone-100 aspect-square md:aspect-auto h-full">
+                    <img 
+                        src="${bag.image}" 
+                        onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                        alt="${bag.name}" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amber-800">${bag.category}</span>
+                        <h3 class="font-serif text-3xl font-bold text-stone-900 mt-1">${bag.name}</h3>
+                        <p class="text-2xl font-bold text-stone-900 mt-2">${formatPrice(bag.priceNGN)}</p>
+                        <p class="text-sm text-stone-600 mt-4 leading-relaxed">${bag.description}</p>
+
+                        <!-- Color Selector -->
+                        <div class="mt-5">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-stone-700 block mb-2">
+                                Finish: <span id="qv-color-name" class="text-stone-900">${bag.colorNames[0]}</span>
+                            </span>
+                            <div class="flex items-center gap-2.5">
+                                ${bag.colors.map((hex, idx) => `
+                                    <button 
+                                        type="button"
+                                        onclick="selectQuickViewColor(${bag.id}, ${idx}, this)"
+                                        class="qv-swatch w-7 h-7 rounded-full border-2 ${idx === 0 ? 'border-stone-900 scale-110' : 'border-transparent'} ring-1 ring-stone-300 transition"
+                                        style="background-color: ${hex};"
+                                        title="${bag.colorNames[idx]}"
+                                    ></button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Specifications -->
+                        <div class="mt-5 pt-4 border-t border-stone-200 space-y-1.5 text-xs text-stone-600">
+                            <p><strong class="text-stone-900">Material:</strong> ${bag.material}</p>
+                            <p><strong class="text-stone-900">Dimensions:</strong> ${bag.dimensions}</p>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="addToCart(${bag.id}, selectedQuickViewColorIdx); closeQuickView();" 
+                        class="w-full py-3.5 px-6 rounded-full bg-stone-900 text-white font-semibold text-sm hover:bg-amber-800 transition shadow-md flex items-center justify-center gap-2"
+                    >
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Add to Shopping Bag &bull; ${formatPrice(bag.priceNGN)}</span>
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function selectQuickViewColor(bagId, colorIdx, btnEl) {
+            const bag = bags.find(b => b.id === bagId);
+            selectedQuickViewColorIdx = colorIdx;
+            document.getElementById('qv-color-name').textContent = bag.colorNames[colorIdx];
+            document.querySelectorAll('.qv-swatch').forEach(el => {
+                el.classList.remove('border-stone-900', 'scale-110');
+                el.classList.add('border-transparent');
+            });
+            btnEl.classList.remove('border-transparent');
+            btnEl.classList.add('border-stone-900', 'scale-110');
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- 6. SHOPPING CART LOGIC ---
+        function addToCart(bagId, colorIdx = 0) {
+            const bag = bags.find(b => b.id === bagId);
+            if (!bag) return;
+            const chosenColor = bag.colorNames[colorIdx] || bag.colorNames[0];
+
+            const existingItem = cart.find(item => item.bagId === bagId && item.selectedColor === chosenColor);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    bagId: bag.id,
+                    quantity: 1,
+                    selectedColor: chosenColor
+                });
+            }
+
+            renderCart();
+            showToast(`Added "${bag.name}" (${chosenColor}) to bag`);
+        }
+
+        function updateQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            renderCart();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function getCartTotalNGN() {
+            return cart.reduce((sum, item) => {
+                const bag = bags.find(b => b.id === item.bagId);
+                return sum + (bag ? bag.priceNGN * item.quantity : 0);
+            }, 0);
+        }
+
+        function renderCart() {
+            const listEl = document.getElementById('cart-items-list');
+            const badgeEl = document.getElementById('cart-badge');
+            const countTextEl = document.getElementById('cart-item-count-text');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const shippingEl = document.getElementById('cart-shipping');
+            const footerEl = document.getElementById('cart-footer');
+
+            const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+            badgeEl.textContent = totalItems;
+            countTextEl.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} selected`;
+
+            if (cart.length === 0) {
+                footerEl.classList.add('hidden');
+                listEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-stone-200/70 flex items-center justify-center text-stone-500 mb-4">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-stone-900">Your bag is empty</h4>
+                        <p class="text-xs text-stone-500 mt-1 max-w-xs">Explore the MATO-COLLECTION catalog to find your next signature piece.</p>
+                        <button onclick="toggleCart(false)" class="mt-6 px-6 py-2.5 rounded-full bg-stone-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-amber-800 transition">
+                            Browse Collection
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            footerEl.classList.remove('hidden');
+            const totalNGN = getCartTotalNGN();
+            subtotalEl.textContent = formatPrice(totalNGN);
+            shippingEl.textContent = totalNGN >= 150000 ? 'Complimentary (Free)' : formatPrice(5000);
+
+            listEl.innerHTML = cart.map((item, idx) => {
+                const bag = bags.find(b => b.id === item.bagId);
+                const fallbackUrl = `https://placehold.co/200x200/E6E0D4/2C2825?text=MATO`;
+                return `
+                <div class="flex gap-4 bg-white p-3.5 rounded-2xl border border-stone-200/80 shadow-2xs">
+                    <img 
+                        src="${bag.image}" 
+                        onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                        alt="${bag.name}" 
+                        class="w-20 h-24 rounded-xl object-cover bg-stone-100 shrink-0"
+                    >
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="font-serif text-base font-bold text-stone-900 leading-snug">${bag.name}</h4>
+                                <button onclick="removeCartItem(${idx})" aria-label="Remove item" class="text-stone-400 hover:text-red-600 transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-stone-500 mt-0.5">Color: ${item.selectedColor}</p>
+                            <p class="text-sm font-bold text-stone-900 mt-1">${formatPrice(bag.priceNGN * item.quantity)}</p>
+                        </div>
+
+                        <div class="flex items-center gap-3 mt-2">
+                            <div class="inline-flex items-center border border-stone-200 rounded-full bg-stone-50">
+                                <button onclick="updateQuantity(${idx}, -1)" class="w-7 h-7 flex items-center justify-center text-stone-700 hover:text-stone-900 font-bold">-</button>
+                                <span class="px-2.5 text-xs font-semibold text-stone-900">${item.quantity}</span>
+                                <button onclick="updateQuantity(${idx}, 1)" class="w-7 h-7 flex items-center justify-center text-stone-700 hover:text-stone-900 font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                drawer.classList.remove('hidden');
+                renderCart();
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        // --- 7. CHECKOUT & INTERACTIONS ---
+        function openCheckoutModal() {
+            toggleCart(false);
+            const totalNGN = getCartTotalNGN();
+            const shippingNGN = totalNGN >= 150000 ? 0 : 5000;
+            document.getElementById('checkout-total-display').textContent = formatPrice(totalNGN + shippingNGN);
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value;
+            cart = [];
+            renderCart();
+            closeCheckoutModal();
+            e.target.reset();
+            showToast(`Thank you, ${name}! Your MATO-COLLECTION order is confirmed.`);
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast("Welcome to the MATO-COLLECTION Private List!");
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // Mobile Navigation Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCatalog();
+            renderCart();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
